@@ -52,6 +52,10 @@ if (NOT KWALLETD_BIN_PATH)
   )
 endif ()
 
+if(KF6_VERSION VERSION_GREATER_EQUAL "6.33.0")
+    add_definitions(-DQT_NO_QPAIR)
+endif()
+
 add_definitions(-DKWALLETD_BIN_PATH="${KWALLETD_BIN_PATH}")
 
 if (APPLE)
